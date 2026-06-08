@@ -1,0 +1,26 @@
+
+
+services:
+  # Service 1: Backend GraphQL API (Apollo Server + Node.js)
+  backend-warehouse:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: warehouse-api
+    ports:
+      - "4000:4000"   # Port mapping: host:container
+    env_file:
+      - ./backend/.env  # Memuat environment variables (MONGODB_URI)
+    restart: unless-stopped
+
+  # Service 2: Frontend Client (Nginx static server)
+  frontend-warehouse:
+    image: nginx:alpine
+    container_name: warehouse-client
+    ports:
+      - "8080:80"   # Akses client di http://localhost:8080
+    volumes:
+      - ./client:/usr/share/nginx/html:ro
+    depends_on:
+      - backend-warehouse
+    restart: unless-stopped

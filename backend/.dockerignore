@@ -1,0 +1,9 @@
+# File dan folder yang dikecualikan dari Docker image
+# (Docker akan meng-install ulang dependencies saat build)
+
+node_modules
+npm-debug.log
+.env
+.git
+.gitignore
+README.md
