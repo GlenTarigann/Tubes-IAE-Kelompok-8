@@ -1,11 +1,11 @@
-# 🏭 Supply Chain Warehouse Tracking
+# Supply Chain Warehouse Tracking
 
 > **Tugas Besar Enterprise Application Integration (EAI) — Genap 2025/2026**  
 > Aplikasi manajemen logistik gudang berbasis **GraphQL API** dan **Docker**
 
 ---
 
-## 📋 Deskripsi Proyek
+## Deskripsi Proyek
 
 Sistem back-office internal untuk mencatat pergerakan stok barang di gudang utama sebelum didistribusikan ke cabang. Sistem ini dibangun menggunakan arsitektur berlapis (*layered architecture*) yang di-containerize dengan Docker.
 
@@ -19,7 +19,7 @@ Sistem back-office internal untuk mencatat pergerakan stok barang di gudang utam
 
 ---
 
-## 🛠️ Tech Stack
+## Tech Stack
 
 | Layer | Teknologi | Keterangan |
 |---|---|---|
@@ -33,7 +33,7 @@ Sistem back-office internal untuk mencatat pergerakan stok barang di gudang utam
 
 ---
 
-## 📁 Struktur Direktori
+## Struktur Direktori
 
 ```
 TUBES-EAI/
@@ -64,7 +64,7 @@ TUBES-EAI/
 
 ---
 
-## 🚀 Cara Menjalankan
+## Cara Menjalankan
 
 ### Prasyarat
 - [Docker Desktop](https://www.docker.com/products/docker-desktop/) terinstal dan berjalan
@@ -106,7 +106,7 @@ Perintah ini akan:
 
 ---
 
-## 📡 Dokumentasi API (GraphQL)
+## Dokumentasi API (GraphQL)
 
 ### Endpoint
 ```
@@ -232,7 +232,7 @@ Mencatat pengiriman barang ke cabang. Stok akan berkurang. Akan error jika stok 
 
 ---
 
-## 🗄️ Diagram Arsitektur
+## Diagram Arsitektur
 
 ```
 ┌─────────────────────────────────────────────────────────────┐
@@ -264,7 +264,7 @@ Browser → HTML Form → Fetch API (POST /graphql)
 
 ---
 
-## 🗃️ Entity Relationship Diagram (ERD)
+## Entity Relationship Diagram (ERD)
 
 ```
 ┌────────────────────────────────────┐
@@ -287,7 +287,7 @@ Status Enum:
 
 ---
 
-## 🐳 Perintah Docker Berguna
+## Perintah Docker Berguna
 
 ```bash
 # Jalankan semua service

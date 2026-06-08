@@ -16,7 +16,7 @@ const server = new ApolloServer({
   resolvers,
 });
 
-// 3. Jalankan server — host 0.0.0.0 agar dapat diakses dari luar container Docker
+// 3. Jalankan server host 0.0.0.0 agar dapat diakses dari luar container Docker
 const { url } = await startStandaloneServer(server, {
   listen: { host: '0.0.0.0', port: 4000 },
 });

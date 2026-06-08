@@ -5,7 +5,6 @@ import { Item } from '../models/Item.js';
 
 export const mutationResolvers = {
   /**
-   * recordIncomingGoods — Mencatat penerimaan barang dari supplier
    * - Jika SKU sudah ada: tambah quantity & update status
    * - Jika SKU belum ada: buat dokumen baru dengan status RECEIVED
    */
@@ -33,7 +32,6 @@ export const mutationResolvers = {
   },
 
   /**
-   * dispatchGoods — Mencatat pengiriman barang ke cabang
    * - Validasi stok mencukupi sebelum dikurangi
    * - Update status ke OUT_OF_STOCK jika stok habis
    */
