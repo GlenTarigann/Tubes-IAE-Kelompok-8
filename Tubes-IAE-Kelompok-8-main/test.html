@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test API Connection</title>
+    <style>
+        body { font-family: Arial; padding: 20px; }
+        .result { margin: 20px 0; padding: 10px; border: 1px solid #ccc; }
+        .success { background: #90EE90; }
+        .error { background: #FFB6C6; }
+    </style>
+</head>
+<body>
+    <h1>Test Backend Connection</h1>
+    <button onclick="testAPI()">Test API</button>
+    <div id="result"></div>
+
+    <script>
+        async function testAPI() {
+            const resultDiv = document.getElementById('result');
+            resultDiv.innerHTML = '<p>Testing...</p>';
+
+            try {
+                const response = await fetch('http://localhost:4000/', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ query: '{ getAllItems { id sku name quantity status } }' })
+                });
+                
+                const data = await response.json();
+                console.log('Response:', data);
+                
+                if (data.errors) {
+                    resultDiv.innerHTML = `<div class="result error"><h2>❌ GraphQL Error</h2><pre>${JSON.stringify(data.errors, null, 2)}</pre></div>`;
+                } else if (data.data && data.data.getAllItems) {
+                    const items = data.data.getAllItems;
+                    resultDiv.innerHTML = `<div class="result success"><h2>✅ Success! Found ${items.length} items</h2><pre>${JSON.stringify(items, null, 2)}</pre></div>`;
+                } else {
+                    resultDiv.innerHTML = `<div class="result error"><h2>❌ Unexpected Response</h2><pre>${JSON.stringify(data, null, 2)}</pre></div>`;
+                }
+            } catch (err) {
+                resultDiv.innerHTML = `<div class="result error"><h2>❌ Connection Error</h2><p>${err.message}</p><p>Check browser console for details.</p></div>`;
+                console.error('Error:', err);
+            }
+        }
+
+        // Test immediately on page load
+        window.onload = testAPI;
+    </script>
+</body>
+</html>
